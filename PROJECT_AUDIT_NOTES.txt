@@ -1,18 +1,22 @@
-NanoPure AI audit and deployment notes
+NanoPure AI audit notes
 
-Confirmed correction:
-- Fixed invalid dependency request `postcss@^10.4.20` to `postcss@^8.4.49` in client/package.json. Autoprefixer remains on its independent valid 10.4.x version line.
-- Added vercel.json to build and publish the Vite frontend from client/dist.
-- Added VITE_API_BASE_URL support to the frontend API client. Local development continues to use the Vite /api proxy.
-- Added deployment instructions explaining that the Express API must be hosted separately and use PostgreSQL in production.
+Confirmed in this bundle:
+- client/package.json uses postcss ^8.4.49.
+- autoprefixer remains separately set to ^10.4.20.
+- vercel.json builds the Vite client and publishes client/dist.
+- Frontend API client supports VITE_API_BASE_URL.
+- Deployment instructions explain the separate Express API deployment.
 
-Important verification status:
-- The supplied ZIP archive was readable and passed ZIP integrity testing.
-- The project package/config JSON files were inspected.
-- `npm install --no-audit --no-fund` was attempted after the dependency correction but timed out in this environment. Therefore npm test and TypeScript/Vite builds could not be executed here. Do not treat the project as fully build-verified until the commands in VERCEL_DEPLOYMENT.md pass.
+Important: The supplied Vercel log cloned GitHub commit a5bb1b9. A downloaded ZIP does not update GitHub. Replace the repository files with this bundle and push a new commit to main before redeploying; otherwise Vercel will continue reading the old invalid dependency declaration.
 
-Deployment warning:
-- Vercel config in this bundle deploys the frontend only. Deploy the Express API separately, set VITE_API_BASE_URL on Vercel, and configure CLIENT_ORIGIN and DATABASE_URL on the API host.
-- Do not rely on local SQLite storage for serverless production.
+Verification status:
+- ZIP archive integrity test passed.
+- Configuration JSON files were inspected.
+- Full npm install, TypeScript builds, and tests have NOT been confirmed successful.
+- This bundle must not be described as fully build-verified until those commands pass.
 
-Scientific disclaimer: This is a deterministic simulation/screening prototype, not validated for real-world water treatment or drinking-water certification.
+Deployment architecture:
+- Vercel hosts the frontend only.
+- Deploy Express API separately; configure VITE_API_BASE_URL in Vercel and DATABASE_URL / CLIENT_ORIGIN on the API host.
+
+Scientific disclaimer: Simulation/screening prototype only; not validated for physical water-treatment deployment or drinking-water certification.

@@ -1,0 +1,14 @@
+APPLY THE FIX TO GITHUB
+
+Why the same error appeared again:
+Vercel cloned commit a5bb1b9 from main. The previous ZIP was not automatically uploaded to GitHub.
+
+Do this:
+1. Extract NanoPure_AI_Debug_Fixed.zip.
+2. Open the extracted nanopure-ai folder.
+3. Replace the files in your local GitHub repository folder with these files.
+4. Open client/package.json and verify: "postcss": "^8.4.49"
+5. Save, commit, and push to GitHub main.
+6. Wait for Vercel to detect the new commit, then redeploy.
+
+Do not just redeploy the unchanged a5bb1b9 commit.
