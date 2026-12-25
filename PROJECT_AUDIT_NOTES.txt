@@ -1,0 +1,13 @@
+NanoPure AI source bundle assembled from the two pasted source parts and the separately supplied App.tsx, main.tsx, and README.md.
+
+Assembly checks: all 36 paths from the supplied folder structure are present; local relative imports resolve to supplied source files; JSON package/config files parse.
+
+Corrections made during audit:
+- README now accurately describes Zod validation as backend validation.
+- Database migration lookup now resolves from the server workspace to the root db/migrations directory in both development and compiled runs.
+- Default SQLite storage resolves to the root data/ directory, and the server loads the root .env file.
+- Express 4 runtime now uses matching Express 4 type definitions.
+
+Verification limitation: npm install could not complete in this environment (timed out), so npm test and npm run build were not executed. Run these locally from the project root before relying on the application.
+
+Scientific limitation: this is a deterministic screening/simulation prototype, not validated for real-world water treatment or drinking-water certification.

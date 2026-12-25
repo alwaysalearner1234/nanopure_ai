@@ -1,0 +1,20 @@
+{
+  "name": "nanopure-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Closed-loop AI + nanomaterial water remediation screening and control platform",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c teal,blue \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
+    "build": "npm run build --workspace=server && npm run build --workspace=client",
+    "test": "npm run test --workspace=server",
+    "seed": "npm run seed --workspace=server",
+    "start": "npm run start --workspace=server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
