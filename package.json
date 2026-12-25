@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Closed-loop AI + nanomaterial water remediation screening and control platform",
+  "engines": {
+    "node": "22.x"
+  },
   "workspaces": [
     "server",
     "client"
