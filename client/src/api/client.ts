@@ -8,8 +8,12 @@ import {
   SensorFeatures,
 } from "../types";
 
+// In local development this stays empty and Vite proxies /api to localhost:3001.
+// In production set VITE_API_BASE_URL to the separately deployed API origin.
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
+
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, {
+  const res = await fetch(`${API_BASE_URL}${url}`, {
     headers: { "Content-Type": "application/json" },
     ...init,
   });

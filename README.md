@@ -12,6 +12,17 @@ Independent, full-stack simulation and screening platform for closed-loop AI + n
   - API Endpoints: `GET /api/health`, `GET /api/presets`, `GET /api/nanomaterials`, `GET /api/events`, `GET /api/runs`, `POST /api/predict`.
 - **Database (`db/`)**: Dual-dialect repository supporting zero-config **SQLite** (`./data/nanopure.db`) by default, or **PostgreSQL / Supabase** when `DATABASE_URL` is configured.
 
+## Deployment (Vercel frontend + separate API)
+
+This repository is a full-stack monorepo. The Vercel configuration builds and serves the Vite frontend only; the Express API must be deployed separately on a Node.js host with a persistent PostgreSQL database. Vercel static hosting does not automatically run `server/src/index.ts`.
+
+1. Import the repository into Vercel and keep the project Root Directory at the repository root.
+2. Set `VITE_API_BASE_URL` in Vercel to the public origin of the deployed Express API (for example, `https://your-api.example.com`, with no trailing slash).
+3. Deploy the `server/` application separately and set `DATABASE_URL` to a PostgreSQL connection string. Set `CLIENT_ORIGIN` to the Vercel frontend URL. Ensure the host runs `npm run build --workspace=server` and starts the compiled server with `npm run start --workspace=server`.
+4. Redeploy the Vercel frontend after setting `VITE_API_BASE_URL`.
+
+Do not use the default SQLite database for a serverless deployment; its local filesystem is not a persistent shared database.
+
 ## Local Setup
 
 ### 1. Zero-Config SQLite Startup (Recommended for Local Dev)

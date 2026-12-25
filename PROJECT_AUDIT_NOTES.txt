@@ -1,13 +1,18 @@
-NanoPure AI source bundle assembled from the two pasted source parts and the separately supplied App.tsx, main.tsx, and README.md.
+NanoPure AI audit and deployment notes
 
-Assembly checks: all 36 paths from the supplied folder structure are present; local relative imports resolve to supplied source files; JSON package/config files parse.
+Confirmed correction:
+- Fixed invalid dependency request `postcss@^10.4.20` to `postcss@^8.4.49` in client/package.json. Autoprefixer remains on its independent valid 10.4.x version line.
+- Added vercel.json to build and publish the Vite frontend from client/dist.
+- Added VITE_API_BASE_URL support to the frontend API client. Local development continues to use the Vite /api proxy.
+- Added deployment instructions explaining that the Express API must be hosted separately and use PostgreSQL in production.
 
-Corrections made during audit:
-- README now accurately describes Zod validation as backend validation.
-- Database migration lookup now resolves from the server workspace to the root db/migrations directory in both development and compiled runs.
-- Default SQLite storage resolves to the root data/ directory, and the server loads the root .env file.
-- Express 4 runtime now uses matching Express 4 type definitions.
+Important verification status:
+- The supplied ZIP archive was readable and passed ZIP integrity testing.
+- The project package/config JSON files were inspected.
+- `npm install --no-audit --no-fund` was attempted after the dependency correction but timed out in this environment. Therefore npm test and TypeScript/Vite builds could not be executed here. Do not treat the project as fully build-verified until the commands in VERCEL_DEPLOYMENT.md pass.
 
-Verification limitation: npm install could not complete in this environment (timed out), so npm test and npm run build were not executed. Run these locally from the project root before relying on the application.
+Deployment warning:
+- Vercel config in this bundle deploys the frontend only. Deploy the Express API separately, set VITE_API_BASE_URL on Vercel, and configure CLIENT_ORIGIN and DATABASE_URL on the API host.
+- Do not rely on local SQLite storage for serverless production.
 
-Scientific limitation: this is a deterministic screening/simulation prototype, not validated for real-world water treatment or drinking-water certification.
+Scientific disclaimer: This is a deterministic simulation/screening prototype, not validated for real-world water treatment or drinking-water certification.
